@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алексей Иванов — Автоматизация GetCourse под ключ</title>
+    <!-- Подключаем шрифт Montserrat -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            background: rgba(15, 17, 21, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-purple);
+            color: var(--text-main);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.7);
+        }
+
+        /* Section Layout */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Grid для болей */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Glassmorphism Карточки */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ef4444; /* Цвет предупреждения для болей */
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Блок решений */
+        .solution-box {
+            background: linear-gradient(135deg, rgba(168,85,247,0.05), rgba(34,197,94,0.05));
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .solution-box p {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        /* Тарифы */
+        .tariffs .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tariffs .featured {
+            border-color: var(--accent-purple);
+            background: linear-gradient(180deg, rgba(168,85,247,0.05) 0%, rgba(255,255,255,0.02) 100%);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-purple);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin: 20px 0;
+        }
+
+        /* Форма сбора заявок */
+        .form-section {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            border-radius: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+
+        .form-section .btn {
+            width: 100%;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .microtext {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .solution-box { padding: 30px; }
+            nav { display: none; } /* Упрощение шапки для мобильных */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <header>
+        <div class="container">
+            <div class="logo">ALEXEY IVANOV</div>
+            <nav>
+                <a href="#problems">Проблемы</a>
+                <a href="#solution">Решение</a>
+                <a href="#tariffs">Тарифы</a>
+                <a href="#callback">Аудит</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+        <div class="container">
+            <h1>Автоматизация GetCourse:<br>Освободите до 40 часов рабочего времени</h1>
+            <p class="subtitle">Профессиональная настройка процессов, сборка автоворонок и сквозная интеграция для онлайн-школ от сертифицированного специалиста Technoskill.</p>
+            <a href="#callback" class="btn btn-primary">Получить бесплатный аудит</a>
+        </div>
+    </section>
+
+    <!-- Блок болей -->
+    <section id="problems">
+        <div class="container">
+            <h2 class="section-title">Знакомы эти проблемы?</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Теряете деньги?</h3>
+                    <p>До 30% созданных заказов сгорают, потому что система не отправляет автоматические напоминания, а менеджеры не успевают реагировать.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Рутина затягивает?</h3>
+                    <p>Вместо масштабирования бизнеса вы вручную выписываете доступы, проверяете оплаты и сводите аналитику в Excel.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Страх сбоя?</h3>
+                    <p>Боитесь запускать вебинар, потому что воронка собрана из "костылей" и может сломаться в самый неподходящий момент.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок решения -->
+    <section id="solution">
+        <div class="container">
+            <div class="solution-box">
+                <h2 style="margin-bottom: 20px;">Системное решение для вашего EdTech-бизнеса</h2>
+                <p>Наведу полный технический порядок в вашей онлайн-школе. Создам прозрачную, автоматизированную систему на GetCourse, которая сама принимает оплаты, выдает доступы, сегментирует базу и дожимает клиентов до покупки без участия человека.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены и тарифы -->
+    <section id="tariffs" class="tariffs">
+        <div class="container">
+            <h2 class="section-title">Стоимость и варианты интеграции</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <h3>Базовый</h3>
+                        <p>Разовые технические задачи, базовая конфигурация.</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">• Настройка домена и NS-записей<br>• Подключение корпоративной почты<br>• Создание базовых продуктов</p>
+                    </div>
+                    <div class="price">от 4 990 ₽</div>
+                </div>
+                <div class="card featured">
+                    <div class="badge">Популярно</div>
+                    <div>
+                        <h3>Стандартный</h3>
+                        <p>Комплексный запуск онлайн-школы или автоворонки.</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">• Сборка вебинарных воронкок<br>• Настройка сложных автоматических процессов<br>• Структурирование тренингов<br>• Базовая кастомизация интерфейсов</p>
+                    </div>
+                    <div class="price">от 19 900 ₽</div>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Сопровождение</h3>
+                        <p>Ежемесячное техническое администрирование.</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">• Регулярный контроль и доработки<br>• Аналитика и аудит метрик воронок<br>• Поддержка во время живых вебинаров</p>
+                    </div>
+                    <div class="price">от 34 900 ₽/мес</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма сбора заявок -->
+    <section id="callback">
+        <div class="container">
+            <h2 class="section-title">Запишитесь на технический аудит</h2>
+            <div class="form-section">
+                <!-- ВНИМАНИЕ: Сюда нужно будет вставить URL твоего развернутого веб-приложения из Apps Script -->
+                <form id="leadForm" action="ТВОЙ_GOOGLE_APPS_SCRIPT_URL" method="POST">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Алексей" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Фамилия</label>
+                        <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="ivanov@example.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Получить бесплатный аудит</button>
+                    <p class="microtext">Разбор займет 30 минут, ни к чему вас не обязывает</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Алексей Иванов. Специалист по автоматизации GetCourse (Technoskill).</p>
+        </div>
+    </footer>
+
+    <!-- JS Скрипт интеграции с таблицей -->
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            // Блокируем перезагрузку страницы (решение ошибки из отчета!)
+            e.preventDefault(); 
+            
+            const form = this;
+            const button = form.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.disabled = true;
+            button.textContent = 'Отправка...';
+
+            const formData = new FormData(form);
+
+            // Отправляем данные на ваш Google Apps Script методом POST
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors' // Важно для обхода ограничений CORS с Google Скриптами
+            })
+            .then(() => {
+                alert('Заявка успешно отправлена! Я свяжусь с вами в ближайшее время.');
+                form.reset();
+                button.disabled = false;
+                button.textContent = originalText;
+            })
+            .catch(error => {
+                console.error('Ошибка!', error);
+                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.');
+                button.disabled = false;
+                button.textContent = originalText;
+            });
+        });
+    </script>
+</body>
+</html>
